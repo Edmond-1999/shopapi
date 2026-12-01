@@ -22,4 +22,5 @@ urlpatterns = [
     path('api-auth/', include('rest_framework.urls')),
     path('api/v1/', include('accounts.urls')),
     path('api/v1/', include('catalog.urls')),
+    path('api/v1/', include('orders.urls')),
 ]

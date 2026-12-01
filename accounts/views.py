@@ -10,7 +10,7 @@ from .serializers import AddressSerializer, LoginSerializer, RegisterSerializer
 
 class AddressListCreateView(ListCreateAPIView):
     serializer_class = AddressSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = {IsAuthenticated}
 
     def get_queryset(self):
         return Address.objects.filter(user=self.request.user)
@@ -32,7 +32,7 @@ class AddressListCreateView(ListCreateAPIView):
 
 class RegisterView(GenericAPIView):
     serializer_class = RegisterSerializer
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
     def post(self, request):
         serializer = self.get_serializer(data=request.data)
@@ -51,7 +51,7 @@ class RegisterView(GenericAPIView):
 
 class LoginView(GenericAPIView):
     serializer_class = LoginSerializer
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
     def post(self, request):
         serializer = self.get_serializer(data=request.data)

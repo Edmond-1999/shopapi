@@ -28,27 +28,27 @@ from .models import Cart, CartItem, Category, Product, Review
 #     return Response(serializer.data, status=status.HTTP_200_OK)
 
 
-class ProductListView(viewsets.ReadOnlyModelViewSet):
+class ProductListSet(viewsets.ReadOnlyModelViewSet):
     queryset = Product.objects.all().filter(is_active=True)
     serializer_class = ProductSerializer
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
 
 class ProductDetailView(RetrieveAPIView):
     queryset = Product.objects.filter(is_active=True)
     serializer_class = ProductSerializer
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
 
-class CategoryListView(ListAPIView):
+class CategoryListSet(ListAPIView):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
 
 class CategoryDetailView(ListAPIView):
     serializer_class = ProductSerializer
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
     def get_queryset(self):
         category = get_object_or_404(Category, slug=self.kwargs['slug'])
@@ -60,7 +60,7 @@ class CartDetailView(RetrieveAPIView):
     serializer_class = CartSerializer
     lookup_field = "cart_id"
     lookup_url_kwarg = "cart_id"
-    permission_classes = [AllowAny]
+    permission_classes = {AllowAny}
 
     def get_serializer_class(self):
         if self.request.method == "POST":
@@ -94,13 +94,13 @@ class CartDetailView(RetrieveAPIView):
         )
 
 
-class ReviewViewSet(viewsets.ModelViewSet):
+class ReviewSet(viewsets.ModelViewSet):
     serializer_class = CartSerializer.ProductReviewSerializer
 
     def get_permissions(self):
         if self.request.method in ('GET', 'HEAD', 'OPTIONS'):
-            return [AllowAny()]
-        return [IsAuthenticated()]
+            return {AllowAny()}
+        return {IsAuthenticated()}
 
     def get_serializer_context(self):
         return {'user': self.request.user, 'product': self.kwargs['product_pk']}
